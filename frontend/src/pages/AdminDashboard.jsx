@@ -388,6 +388,8 @@ const saveProduct = async () => {
 
 const editProduct = (item) => {
 
+  console.log(item);
+
   setEditProductId(item._id);
 
   setProductCategory(item.categoryId?._id || "");
