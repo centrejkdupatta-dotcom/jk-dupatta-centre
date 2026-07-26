@@ -749,7 +749,7 @@ const deleteProduct = async (id) => {
               <td className="border p-3 space-x-2">
 
                 <button
-onClick={() => editProduct(item)}
+onClick={() => editCategory(item)}
 className="bg-blue-500 text-white px-3 py-1 rounded"
 >
 Edit
@@ -1191,6 +1191,7 @@ className="mt-5 bg-[#6e4352] text-white px-6 py-3 rounded"
 <td className="border p-3 space-x-2">
 
 <button
+onClick={() => editProduct(item)}
 className="bg-blue-500 text-white px-3 py-1 rounded"
 >
 Edit
