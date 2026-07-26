@@ -387,31 +387,20 @@ const saveProduct = async () => {
 };
 
 const editProduct = (item) => {
-
+  alert("Edit Clicked");
   console.log(item);
 
   setEditProductId(item._id);
-
   setProductCategory(item.categoryId?._id || "");
-
   setProductSubCategory(item.subCategoryId?._id || "");
-
   setProductName(item.productName);
-
   setProductColor(item.color);
-
   setActualPrice(item.actualPrice);
-
   setSellingPrice(item.sellingPrice);
-
   setShortDescription(item.shortDescription);
-
   setFullDescription(item.fullDescription);
-
   setSortOrder(item.sortOrder);
-
   setProductStatus(item.status);
-
 };
 
 const deleteProduct = async (id) => {
