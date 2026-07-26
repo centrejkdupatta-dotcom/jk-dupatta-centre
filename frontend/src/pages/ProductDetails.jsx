@@ -16,13 +16,7 @@ const [loading, setLoading] = useState(true);
 
   const [liked, setLiked] = useState(false);
 
-  useEffect(() => {
-
-  fetchProduct();
-
-}, [id]);
-
-const fetchProduct = async () => {
+  const fetchProduct = async () => {
 
   try {
 
@@ -50,9 +44,16 @@ const fetchProduct = async () => {
 
 };
 
-  const handleBuyNow = () => {
+  useEffect(() => {
 
-    const message = `
+  fetchProduct();
+
+}, [id]);
+
+  const handleBuyNow = () => {
+  if (!product) return;
+
+  const message = `
 Hello JK Dupatta Centre,
 
 I want to order:
@@ -62,11 +63,11 @@ Color: ${product.color}
 Quantity: ${qty}
 `;
 
-    window.open(
-      `https://wa.me/919988358061?text=${encodeURIComponent(message)}`,
-      "_blank"
-    );
-  };
+  window.open(
+    `https://wa.me/919988358061?text=${encodeURIComponent(message)}`,
+    "_blank"
+  );
+};
 
   if (loading) {
 
@@ -101,8 +102,8 @@ if (!product) {
 
         <div>
           <img
-  src={product1}
-  alt=""
+  src={product.coverImage}
+  alt={product.productName}
   className="w-full rounded-2xl"
 />
         </div>
@@ -112,20 +113,23 @@ if (!product) {
         <div>
 
           <p className="text-gray-500">
-            Cotton Dupatta
+            {product.categoryId?.categoryName}
           </p>
 
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif mt-2">
-            Floral Cotton Dupatta
+            {product.productName}
           </h1>
 
           <p className="mt-4 text-xl md:text-2xl font-semibold text-[#6e4352]">
-            ₹799
+            ₹{product.sellingPrice}
           </p>
 
           <p className="mt-6 text-gray-600">
-            Premium quality cotton dupatta
-            perfect for daily and festive wear.
+            {product.fullDescription}
+          </p>
+
+          <p className="mt-2 text-gray-600">
+            Color : {product.color}
           </p>
 
           {/* Quantity */}
