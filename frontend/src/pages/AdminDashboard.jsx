@@ -386,6 +386,57 @@ const saveProduct = async () => {
   }
 };
 
+const editProduct = (item) => {
+
+  setEditProductId(item._id);
+
+  setProductCategory(item.categoryId?._id || "");
+
+  setProductSubCategory(item.subCategoryId?._id || "");
+
+  setProductName(item.productName);
+
+  setProductColor(item.color);
+
+  setActualPrice(item.actualPrice);
+
+  setSellingPrice(item.sellingPrice);
+
+  setShortDescription(item.shortDescription);
+
+  setFullDescription(item.fullDescription);
+
+  setSortOrder(item.sortOrder);
+
+  setProductStatus(item.status);
+
+};
+
+const deleteProduct = async (id) => {
+
+  if (!window.confirm("Delete this product?")) {
+    return;
+  }
+
+  try {
+
+    await fetch(
+      `https://jk-dupatta-backend.onrender.com/api/product/${id}`,
+      {
+        method: "DELETE",
+      }
+    );
+
+    fetchProducts();
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+};
+
     useEffect(() => {
 
   const isLoggedIn =
