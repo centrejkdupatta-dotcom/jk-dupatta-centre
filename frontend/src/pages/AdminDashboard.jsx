@@ -458,6 +458,38 @@ const fetchColors = async () => {
   }
 };
 
+const handleColorChange = async (e) => {
+  const hex = e.target.value;
+
+  setColorCode(hex);
+
+  try {
+    const response = await fetch(
+      `https://api.color.pizza/v1/?values=${hex.replace("#", "")}`
+    );
+
+    const data = await response.json();
+
+    if (data.colors && data.colors.length > 0) {
+      let name = data.colors[0].name;
+
+      // First Letter Capital
+      name = name
+        .split(" ")
+        .map(
+          (word) =>
+            word.charAt(0).toUpperCase() +
+            word.slice(1).toLowerCase()
+        )
+        .join(" ");
+
+      setColorName(name);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 const saveColor = async () => {
   try {
 
@@ -1309,19 +1341,19 @@ Delete
     <div className="grid md:grid-cols-3 gap-4">
 
       <input
-        type="text"
-        placeholder="Color Name"
-        value={colorName}
-        onChange={(e) => setColorName(e.target.value)}
-        className="border p-3 rounded"
-      />
+  type="text"
+  placeholder="Color Name"
+  value={colorName}
+  onChange={(e) => setColorName(e.target.value)}
+  className="border p-3 rounded"
+/>
 
       <input
-        type="color"
-        value={colorCode}
-        onChange={(e) => setColorCode(e.target.value)}
-        className="border p-2 rounded h-12"
-      />
+  type="color"
+  value={colorCode}
+  onChange={handleColorChange}
+  className="border p-2 rounded h-12"
+/>
 
       <select
         value={colorStatus}
