@@ -49,6 +49,12 @@ const [productVideo, setProductVideo] = useState(null);
 
 const [sortOrder, setSortOrder] = useState(0);
 
+const [colors, setColors] = useState([]);
+const [colorName, setColorName] = useState("");
+const [colorCode, setColorCode] = useState("#000000");
+const [colorStatus, setColorStatus] = useState("Active");
+const [editColorId, setEditColorId] = useState(null);
+
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState("dashboard");
     const handleLogout = () => {
@@ -437,6 +443,78 @@ const deleteProduct = async (id) => {
 
 };
 
+const fetchColors = async () => {
+  try {
+    const response = await fetch(
+      "https://jk-dupatta-backend.onrender.com/api/color"
+    );
+
+    const data = await response.json();
+
+    setColors(data);
+
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const saveColor = async () => {
+  try {
+
+    const url = editColorId
+      ? `https://jk-dupatta-backend.onrender.com/api/color/${editColorId}`
+      : "https://jk-dupatta-backend.onrender.com/api/color";
+
+    const method = editColorId ? "PUT" : "POST";
+
+    await fetch(url, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        colorName,
+        colorCode,
+        status: colorStatus,
+      }),
+    });
+
+    setColorName("");
+    setColorCode("#000000");
+    setColorStatus("Active");
+    setEditColorId(null);
+
+    fetchColors();
+
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+const editColor = (item) => {
+  setEditColorId(item._id);
+  setColorName(item.colorName);
+  setColorCode(item.colorCode);
+  setColorStatus(item.status);
+};
+
+const deleteColor = async (id) => {
+  try {
+
+    await fetch(
+      `https://jk-dupatta-backend.onrender.com/api/color/${id}`,
+      {
+        method: "DELETE",
+      }
+    );
+
+    fetchColors();
+
+  } catch (error) {
+    console.log(error);
+  }
+};
+
     useEffect(() => {
 
   const isLoggedIn =
@@ -450,6 +528,7 @@ const deleteProduct = async (id) => {
   fetchCategories();
   fetchSubCategories();
   fetchProducts();
+  fetchColors();
 
 }, []);
 
@@ -1221,10 +1300,129 @@ Delete
 )}
 
 {activeTab === "color-mapping" && (
-  <h1 className="text-3xl font-bold">
-    Color Mapping
-  </h1>
+  <div>
+
+    <h1 className="text-3xl font-bold mb-6">
+      Color Management
+    </h1>
+
+    <div className="grid md:grid-cols-3 gap-4">
+
+      <input
+        type="text"
+        placeholder="Color Name"
+        value={colorName}
+        onChange={(e) => setColorName(e.target.value)}
+        className="border p-3 rounded"
+      />
+
+      <input
+        type="color"
+        value={colorCode}
+        onChange={(e) => setColorCode(e.target.value)}
+        className="border p-2 rounded h-12"
+      />
+
+      <select
+        value={colorStatus}
+        onChange={(e) => setColorStatus(e.target.value)}
+        className="border p-3 rounded"
+      >
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <button
+      onClick={saveColor}
+      className="mt-4 bg-[#6e4352] text-white px-6 py-3 rounded"
+    >
+      {editColorId ? "Update Color" : "Add Color"}
+    </button>
+
+    <div className="mt-8 overflow-x-auto">
+
+      <table className="w-full border">
+
+        <thead>
+
+          <tr className="bg-gray-100">
+
+            <th className="border p-3">Preview</th>
+
+            <th className="border p-3">Color Name</th>
+
+            <th className="border p-3">Color Code</th>
+
+            <th className="border p-3">Status</th>
+
+            <th className="border p-3">Action</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          {colors.map((item) => (
+
+            <tr key={item._id}>
+
+              <td className="border p-3 text-center">
+
+                <div
+                  className="w-8 h-8 rounded border mx-auto"
+                  style={{
+                    backgroundColor: item.colorCode,
+                  }}
+                />
+
+              </td>
+
+              <td className="border p-3">
+                {item.colorName}
+              </td>
+
+              <td className="border p-3">
+                {item.colorCode}
+              </td>
+
+              <td className="border p-3">
+                {item.status}
+              </td>
+
+              <td className="border p-3 space-x-2">
+
+                <button
+                  onClick={() => editColor(item)}
+                  className="bg-blue-500 text-white px-3 py-1 rounded"
+                >
+                  Edit
+                </button>
+
+                <button
+                  onClick={() => deleteColor(item._id)}
+                  className="bg-red-500 text-white px-3 py-1 rounded"
+                >
+                  Delete
+                </button>
+
+              </td>
+
+            </tr>
+
+          ))}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
 )}
+
       </div>
 
     </div>
